@@ -13,7 +13,6 @@ from app.services.calc import compute_convoy
 
 app = FastAPI()
 
-# Создаём таблицы при старте
 Base.metadata.create_all(bind=engine)
 
 BASE_DIR = Path(__file__).resolve().parents[2]
