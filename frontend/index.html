@@ -1,1 +1,79 @@
-Work In Progress
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Планировщик тактического снабжения</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Планировщик тактического снабжения</h1>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Параметры колонны</h2>
+    <form id="calcForm" class="grid">
+      <div class="section-label">Техника</div>
+      <div class="field">
+        <label for="fuel">Расход, л/100 км</label>
+        <input id="fuel" type="number" step="0.1" min="0.1" value="35" required>
+      </div>
+      <div class="field">
+        <label for="crew">Экипаж, чел.</label>
+        <input id="crew" type="number" step="1" min="1" max="20" value="2" required>
+      </div>
+      <div class="field">
+        <label for="payload">Полезная нагрузка, кг</label>
+        <input id="payload" type="number" step="1" min="1" value="2000" required>
+      </div>
+      <div class="field">
+        <label for="empty">Масса пустой, кг</label>
+        <input id="empty" type="number" step="1" min="1" value="8000" required>
+      </div>
+      <div class="field">
+        <label for="curb">Масса снаряжённой, кг</label>
+        <input id="curb" type="number" step="1" min="1" value="8500" required>
+      </div>
+      <div class="field">
+        <label for="units">Машин в колонне</label>
+        <input id="units" type="number" step="1" min="1" value="5" required>
+      </div>
+
+      <div class="section-label">Маршрут и груз</div>
+      <div class="field">
+        <label for="distance">Дистанция в одну сторону, км</label>
+        <input id="distance" type="number" step="0.1" min="0.1" value="120" required>
+      </div>
+      <div class="field">
+        <label for="cargo">Масса груза, кг</label>
+        <input id="cargo" type="number" step="1" min="1" value="15000" required>
+      </div>
+
+      <button type="submit" id="submitBtn">Рассчитать</button>
+    </form>
+    <div id="errorBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>Результат</h2>
+    <div id="resultBox" class="result-empty">Введите параметры и нажмите «Рассчитать»</div>
+
+    <div class="field" style="margin-top:16px">
+      <label for="scenarioName">Название сценария</label>
+      <input id="scenarioName" type="text" placeholder="Например, «Колонна №1»">
+    </div>
+    <button type="button" id="saveBtn">Сохранить расчёт</button>
+  </section>
+
+  <section class="card" style="grid-column: 1 / -1">
+    <h2>Сохранённые сценарии</h2>
+    <div id="scenariosBox" class="result-empty">Сохранённых сценариев нет</div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
